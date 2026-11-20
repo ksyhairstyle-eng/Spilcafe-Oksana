@@ -202,23 +202,55 @@ header img{
 .filterMenu.lukker .filterIndhold{
     animation: glid-ned 0.3s ease forwards;
 }
-#kategori-filter label{
-    display:inline-block;
+/*1 CSS til filter knapper */
+#kategori-filter label {
+    display: inline-block;
     padding: 6px 14px;
-    margin:4px;
-    border:1.5px solid #50b0bc;
-    border-radius:99px;
-    cursor:pointer;
-    background-color: white;
+    margin: 4px;
+    border: 1.5px solid var(--lysblaa);
+    border-radius: 99px;
+    cursor: pointer;
+    color: var(--hvid);
 }
 
-#kategori-filter input{
-    display:none;
+#kategori-filter input {
+    display: none;
 }
 
-#kategori-filter label:has(input:checked){
-    background-color: #ffc845;
-    border-color:#ffc845
+/* Mord mysterie: skiftet til rød */
+#kategori-filter label:has(input[value="Mord mysterie"]) {
+    background-color: var(--roed);
+}
+
+/* Selskab: skiftet til turkis */
+#kategori-filter label:has(input[value="Selskab"]) {
+    background-color: var(--lysblaa);
+}
+
+/* Brug kroppen: skiftet til gul */
+#kategori-filter label:has(input[value="Brug kroppen"]) {
+    background-color: var(--orange);
+}
+
+/* Kortspil: skiftet til mørkeblå */
+#kategori-filter label:has(input[value="Kortspil"]) {
+    background-color: var(--morkeblaa);
+}
+
+/* Gammeldags: skiftet til grøn */
+#kategori-filter label:has(input[value="Gammeldags"]) {
+    background-color: var(--groen);
+}
+
+/* Brain twister: skiftet til blå */
+#kategori-filter label:has(input[value="Brain twister"]) {
+    background-color: var(--blaa);
+}
+
+/* En mørk kant viser, at kategorien er valgt */
+#kategori-filter label:has(input:checked) {
+    outline: 2px solid var(--morkeblaa);
+    outline-offset: 2px;
 }
 
 #svaerhedsgrad-filter label{
