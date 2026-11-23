@@ -8,11 +8,25 @@
     --blaa:#3970ba;
     --hvid:#fff;
 }
+/* 5. Sikrer at elementerne holder sig inden for skærmens bredde */
+* {
+    box-sizing: border-box;
+}
 
-body{
+html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     background-color: var(--hvid);
-    color:#1e2a3a;
-    font-family:sans-serif;
+    color: #1e2a3a;
+    font-family: sans-serif;
 }
 
 #spil-liste{
@@ -325,4 +339,28 @@ header img{
 
 .kort p{
     margin:4px 0;
+}
+/* 6.Giver filtermenuen lige stor afstand til begge sider på mobil */
+@media (max-width: 600px) {
+    .filterMenu[open] .filterIndhold {
+        left: 12px;
+        right: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        width: auto;
+        max-width: none;
+        box-sizing: border-box;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+        overflow-x: hidden;
+    }
+
+    .spillere-range {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .spillere-range input {
+        min-width: 0;
+        box-sizing: border-box;
+    }
 }
