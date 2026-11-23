@@ -19,6 +19,8 @@ const tidCheckbokse = document.querySelectorAll(
 const minSpillereFelt = document.getElementById("min-spillere");
 const maxSpillereFelt = document.getElementById("max-spillere");
 const visSpilKnap = document.getElementById("apply-filters");
+// 3. Finder knappen "Se spil" i HTML
+const seSpilKnap = document.getElementById("se-spil");
 
 function filtrerSpil() {
     // Find de valgte kategorier.
@@ -152,6 +154,16 @@ visSpilKnap.addEventListener("click",()=>{
     minSpillereFelt.value="";
     maxSpillereFelt.value="";
     filtrerSpil();
+});
+// 4.Når brugeren klikker på "Se spil", vises de filtrerede spil
+seSpilKnap.addEventListener("click", () => {
+    filtrerSpil();
+    lukFilter();
+
+    document.getElementById("spil-liste").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 });
 
 //opdaterer spilletiden når slideren flyttes//
