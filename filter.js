@@ -190,3 +190,45 @@ document.addEventListener("click", (event) => {
     lukFilter();
   }
 });
+// 1 Viser alle spil igen, nulstiller filtre og søgeresultat
+const seAlleSpilLink = document.getElementById("se-alle-spil");
+
+seAlleSpilLink.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    // Nulstiller valgte kategorier
+    document.querySelectorAll('#kategori-filter input[type="checkbox"]')
+        .forEach((checkbox) => {
+            checkbox.checked = false;
+        });
+
+    // Vælger alle sværhedsgrader
+    document.querySelector('#svaerhedsgrad-filter input[value=""]').checked = true;
+
+    // Nulstiller spilletid og spillerantal
+    const spilletid = document.getElementById("spilletid");
+    spilletid.value = spilletid.max;
+    document.getElementById("spilletid-value").textContent = `${spilletid.value} min`;
+
+    document.getElementById("min-spillere").value = "";
+    document.getElementById("max-spillere").value = "";
+
+    // Nulstiller søgefeltet og opdaterer søgningen
+    const sogFelt = document.getElementById("sog-felt");
+    sogFelt.value = "";
+    sogFelt.dispatchEvent(new Event("input", { bubbles: true }));
+
+    // Vælger standardsortering
+    const sortering = document.getElementById("sortering");
+    sortering.value = "titel";
+    sortering.dispatchEvent(new Event("change", { bubbles: true }));
+
+    // Viser alle spil igen
+    filtrerSpil();
+
+    // Ruller ned til starten af spillisten
+    document.getElementById("spil-liste").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+});
