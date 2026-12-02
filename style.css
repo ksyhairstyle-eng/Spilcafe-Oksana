@@ -460,3 +460,47 @@ header img{
     }
 }
 
+/* 9.Fire ens kolonner på computer, så kortene udfylder rækken */
+#spil-liste .raekke {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+}
+
+#spil-liste .kort {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+}
+
+/* Vis tre kort og en del af det næste på mobil */
+@media (max-width: 600px) {
+    #spil-liste .raekke {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+    }
+
+    #spil-liste .kort {
+        flex: 0 0 calc((100% - 32px) / 3);
+        width: calc((100% - 32px) / 3);
+        padding: 8px;
+        scroll-snap-align: start;
+    }
+
+    #spil-liste .kort img {
+        height: 110px;
+        padding: 8px;
+    }
+
+    #spil-liste .kort h3 {
+        font-size: 14px;
+    }
+
+    #spil-liste .kort p {
+        font-size: 12px;
+    }
+}
