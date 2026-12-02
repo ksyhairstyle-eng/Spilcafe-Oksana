@@ -8,15 +8,29 @@
 </head>
 
 <body>
-
+    <!-- 1 Hero-video med terning-animationen -->
     <header>
-        <h1><img src="images/logo.svg" alt="Spilcafe Logo"></h1>
+        <h1 class="logo-animation" aria-label="Spilcafe">
+    <video
+        class="logo-animation__video"
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        aria-hidden="true">
+        <source src="Video/Terningen%20LOGO.mp4" type="video/mp4">
+        Din browser understøtter ikke video.
+    </video>
+</h1>
+
+<a class="se-alle-spil" href="#spil-liste">Se alle spil</a>
          <div class="sog">
         <label for="sog-felt"></label>
         <input type="text" id="sog-felt" placeholder="Søg efter spil...">
         <button id="sog-knap">Søg</button>
     </div>
     </header>
+
 
 
     <!-- Kategorier -->
@@ -141,10 +155,14 @@
 </div>
     <div id="spil-liste"></div>
 
+
+
 <script src="games.js"></script>
 <script src="script.js"></script>
 <script src="search.js"></script>
 <script src="filter.js"></script>
 <script src="sort.js"></script>
+
+
 </body>
 </html>

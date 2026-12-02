@@ -364,3 +364,80 @@ header img{
         box-sizing: border-box;
     }
 }
+/* 7. Animeret logo og link */
+.logo-animation {
+    margin: 0 auto 10px;
+    line-height: 0;
+}
+
+.logo-animation__video {
+    display: block;
+    width: min(80vw, 320px);
+    aspect-ratio: 2 / 1;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 12px;
+}
+
+.se-alle-spil {
+    display: block;
+    width: max-content;
+    margin: 8px auto 16px;
+    color: var(--morkeblaa);
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* Spillene starter fra venstre */
+#spil-liste {
+    padding: 16px;
+    text-align: left;
+}
+
+.raekke {
+    justify-content: flex-start;
+    margin-left: 0;
+}
+/* 7. Bredde og størrelse til logoanimation, alle spil og søgefelt */
+.logo-animation,
+.se-alle-spil,
+.sog {
+    width: 75vw;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo-animation__video {
+    display: block;
+    width: 100%;
+    max-height: 45vh;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.se-alle-spil {
+    display: block;
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 20px;
+}
+
+.sog {
+    display: flex;
+    gap: 10px;
+}
+
+.sog input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    font-size: 18px;
+}
+
+.sog button {
+    min-height: 56px;
+    padding: 0 24px;
+    font-size: 18px;
+}
