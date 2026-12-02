@@ -3,7 +3,7 @@ const games = [
   { id: 1, title: "Cluedo", category: "Mord mysterie", minTime: 45, maxTime: 60, minPlayers: 2, maxPlayers: 6, difficulty: "Mellem", description: "Opklar mordgåden! Find ud af, hvem der gjorde det, hvor og med hvilket våben.", image: "images/cluedo-forside.png" },
   { id: 2, title: "Mysterium", category: "Mord mysterie", minTime: 45, maxTime: 60, minPlayers: 2, maxPlayers: 7, difficulty: "Mellem", description: "Samarbejd om at løse et mystisk mord. Én spiller er et spøgelse, som giver ledetråde gennem billeder.", image: "images/mysterium-forside.png" },
   { id: 3, title: "Deception", category: "Mord mysterie", minTime: 20, maxTime: 30, minPlayers: 4, maxPlayers: 12, difficulty: "Let", description: "Opklar et mystisk mord ved at undersøge spor og afsløre morderen, som gemmer sig blandt spillerne.", image: "images/deception-forside.png" },
-
+  { id: 24, title: "Betrayal at House on the Hill", category: "Mord mysterie", minTime: 60, maxTime: 90, minPlayers: 3, maxPlayers: 6, difficulty: "Mellem", description: "Udforsk et hjemsøgt hus sammen. Men pas på — en af jer kan blive forræder, og så begynder kampen for overlevelse.", image: "images/Betrayal.png" },
   // Selskab
   { id: 4, title: "Hitster", category: "Selskab", minTime: 30, maxTime: 30, minPlayers: 2, maxPlayers: 10, difficulty: "Let", description: "Lyt til populære hits, placer sangene på tidslinjen, og bliv aftenens musikekspert!", image: "images/hitster-forside.png" },
   { id: 5, title: "Bezzerwizzer", category: "Selskab", minTime: 45, maxTime: 60, minPlayers: 2, maxPlayers: 10, difficulty: "Mellem", description: "Test din viden, vælg dine stærkeste kategorier, og udfordr de andre i en sjov quiz.", image: "images/bezzerwizzer-forside.png" },
