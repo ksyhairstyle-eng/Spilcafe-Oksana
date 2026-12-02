@@ -441,3 +441,22 @@ header img{
     padding: 0 24px;
     font-size: 18px;
 }
+/* 8. Tilpasser elementerne til mobilskærme */
+@media (max-width: 600px) {
+    .logo-animation,
+    .se-alle-spil,
+    .sog {
+        width: 100%;
+        max-width: none;
+    }
+
+    .logo-animation__video {
+        max-height: 40vh;
+    }
+
+    .sog input,
+    .sog button {
+        min-height: 58px;
+    }
+}
+
