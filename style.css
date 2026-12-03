@@ -504,3 +504,97 @@ header img{
         font-size: 12px;
     }
 }
+/* Strukturen til spillets detaljeside */
+#spil-detalje[hidden] {
+    display: none !important;
+}
+
+#spil-detalje {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    color: var(--morkeblaa);
+}
+
+.spil-detalje__tilbage {
+    margin-bottom: 24px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--lysblaa);
+    border-radius: 999px;
+    background: var(--beige);
+    color: var(--morkeblaa);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.spil-detalje__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.spil-detalje__billede {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    border-radius: 20px;
+    background: var(--beige);
+}
+
+.spil-detalje__intro {
+    max-width: 65ch;
+}
+
+.spil-detalje__kategori {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--orange);
+}
+
+.spil-detalje__intro p,
+.spil-regel p {
+    max-width: 65ch;
+    line-height: 1.55;
+    text-align: left;
+}
+
+.spil-detalje__regler-titel {
+    margin: 24px 0 16px;
+}
+
+.spil-detalje__regler {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.spil-regel {
+    padding: 18px;
+    border-radius: 18px;
+    background: var(--beige);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.spil-regel h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    #spil-detalje {
+        padding: 16px;
+    }
+
+    .spil-detalje__top,
+    .spil-detalje__regler {
+        grid-template-columns: 1fr;
+    }
+
+    .spil-detalje__billede {
+        max-height: 300px;
+    }
+}
