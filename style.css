@@ -504,7 +504,7 @@ header img{
         font-size: 12px;
     }
 }
-/* Strukturen til spillets detaljeside */
+/* 10.Strukturen til spillets detaljeside */
 #spil-detalje[hidden] {
     display: none !important;
 }
@@ -596,5 +596,39 @@ header img{
 
     .spil-detalje__billede {
         max-height: 300px;
+    }
+}
+/* 11. Tilbage-til-toppen-knap */
+.back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 20;
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--lysblaa);
+    color: var(--morkeblaa);
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-top[hidden] {
+    display: none;
+}
+
+.back-to-top:hover {
+    background-color: var(--orange);
+}
+
+@media (max-width: 600px) {
+    .back-to-top {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        width: 48px;
+        height: 48px;
     }
 }

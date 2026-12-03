@@ -38,3 +38,18 @@ function visSpil(liste) {
 }
 
 visSpil(games);
+
+const tilbageTopKnap = document.getElementById("tilbage-top");
+// 1 Tilbage-til-toppen-knap baseret på scrollposition
+if (tilbageTopKnap) {
+    window.addEventListener("scroll", () => {
+        tilbageTopKnap.hidden = window.scrollY < 400;
+    }, { passive: true });
+
+    tilbageTopKnap.addEventListener("click", () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
