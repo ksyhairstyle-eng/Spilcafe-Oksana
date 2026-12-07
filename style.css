@@ -750,3 +750,7 @@ header img{
 .kort__difficulty[data-level="Svær"] .kort__difficulty-bar {
   background: #222;
 }
+/* 12. Skjuler kontrollerne, når de ikke er synlige */
+.kontroller[hidden] {
+  display: none !important;
+}
