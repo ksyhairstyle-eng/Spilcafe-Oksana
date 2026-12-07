@@ -56,7 +56,7 @@ function visSpil(liste) {
     if (kort === "") return;
 
     spilListe.innerHTML += `
-      <h2>${kategori}</h2>
+      <h2 class="kategorioverskrift" data-category="${kategori}">${kategori}</h2>
       <div class="raekke">${kort}</div>
     `;
   });

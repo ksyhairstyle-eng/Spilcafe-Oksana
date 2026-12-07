@@ -784,3 +784,27 @@ header img{
     font-size: 0.62rem;
   }
 }
+/* 14. Tilpasser kategoriernes farver på overskrifterne */
+#spil-liste > h2[data-category="Mord mysterie"] {
+  color: var(--roed);
+}
+
+#spil-liste > h2[data-category="Selskab"] {
+  color: var(--lysblaa);
+}
+
+#spil-liste > h2[data-category="Brug kroppen"] {
+  color: var(--orange);
+}
+
+#spil-liste > h2[data-category="Kortspil"] {
+  color: var(--morkeblaa);
+}
+
+#spil-liste > h2[data-category="Gammeldags"] {
+  color: var(--groen);
+}
+
+#spil-liste > h2[data-category="Brain twister"] {
+  color: var(--blaa);
+}
