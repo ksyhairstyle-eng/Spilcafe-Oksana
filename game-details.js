@@ -201,6 +201,15 @@ detaljeSide.hidden = true;
 detaljeSide.setAttribute("aria-live", "polite");
 document.body.appendChild(detaljeSide);
 
+// 2. Indsætter detaljevisningen før footer, hvis den findes, ellers tilføjes den til body.
+const footerElement = document.querySelector("footer, .footer, #footer");
+
+if (footerElement?.parentNode) {
+    footerElement.parentNode.insertBefore(detaljeSide, footerElement);
+} else {
+    document.body.appendChild(detaljeSide);
+}
+
 const sideElementer = [
     document.querySelector("header"),
     document.querySelector(".kontroller"),
