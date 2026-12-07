@@ -754,3 +754,26 @@ header img{
 .kontroller[hidden] {
   display: none !important;
 }
+/* 13. Tilpasser metadata og sværhedsgradsskalaen til mobilskærme */
+@media (max-width: 600px) {
+  .kort__metadata {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .kort__difficulty-scale {
+    display: none;
+  }
+
+  .kort__difficulty {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 0;
+    font-size: 0.75rem;
+  }
+
+  .kort__metadata .tag {
+    font-size: 0.75rem;
+    padding: 4px 9px;
+  }
+}
