@@ -40,7 +40,8 @@ function visSpil(liste) {
           <img src="${game.image}" alt="${game.title}">
           <h3>${game.title}</h3>
           <div class="kort__metadata">
-          <p class="tag">${game.category === "Gammeldags" ? "Gammel" : game.category}</p>
+          
+        
             <div class="kort__difficulty"
                  aria-label="Sværhedsgrad: ${game.difficulty}, ${antalPrikker} prikker">
               <span class="kort__difficulty-dots" aria-hidden="true">${prikker}</span>
