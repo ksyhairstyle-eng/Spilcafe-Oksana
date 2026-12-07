@@ -756,24 +756,31 @@ header img{
 }
 /* 13. Tilpasser metadata og sværhedsgradsskalaen til mobilskærme */
 @media (max-width: 600px) {
-  .kort__metadata {
-    flex-wrap: nowrap;
-    gap: 6px;
+  .kort__difficulty-dots,
+  .kort__difficulty-scale {
+    display: none !important;
   }
 
-  .kort__difficulty-scale {
-    display: none;
+  .kort__metadata {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .kort__metadata .tag {
+    margin: 0;
+    padding: 4px 6px;
+    font-size: 0.62rem;
+    min-width: 0;
   }
 
   .kort__difficulty {
     flex: 0 0 auto;
     margin-left: auto;
     gap: 0;
-    font-size: 0.75rem;
-  }
-
-  .kort__metadata .tag {
-    font-size: 0.75rem;
-    padding: 4px 9px;
+    font-size: 0.62rem;
   }
 }
