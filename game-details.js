@@ -295,15 +295,96 @@ function gaaTilbageTilSpil() {
     sideElementer.forEach((element) => { element.hidden = false; });
     if (valgtKort) valgtKort.scrollIntoView({ behavior: "smooth", block: "center" });
 }
-
+// 3. Tilføjer en "Se spil"-knap til hvert spilkort og håndterer klik og tastetryk for at vise detaljevisningen.
 if (spilListeElement) {
+    const stil = document.createElement("style");
+    stil.textContent = `
+        #spil-liste .kort {
+            position: relative;
+            box-sizing: border-box;
+            padding-bottom: 48px;
+        }
+
+        #spil-liste .kort__se-spil {
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 180px;
+            min-height: 34px;
+            padding: 7px 16px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--lysblaa, #3b88a5);
+            color: #fff;
+            font: inherit;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
+        #spil-liste .kort__se-spil:hover {
+            filter: brightness(0.94);
+        }
+
+        #spil-liste .kort__se-spil:focus-visible {
+            outline: 3px solid #111;
+            outline-offset: 2px;
+        }
+    `;
+    document.head.appendChild(stil);
+
     spilListeElement.querySelectorAll(".kort").forEach((kort) => {
         kort.tabIndex = 0;
-        kort.setAttribute("role", "button");
+        kort.setAttribute("role", "group");
+
         const titel = kort.querySelector("h3")?.textContent.trim();
-        kort.setAttribute("aria-label", titel ? `Vis detaljer om ${titel}` : "Vis spillets detaljer");
+        kort.setAttribute("aria-label", titel ? `Spil: ${titel}` : "Spilkort");
+
+        const seSpilKnap = document.createElement("button");
+        seSpilKnap.type = "button";
+        seSpilKnap.className = "kort__se-spil";
+        seSpilKnap.textContent = "Se spil";
+        seSpilKnap.setAttribute(
+            "aria-label",
+            titel ? `Se regler for ${titel}` : "Se spillets regler"
+        );
+
+        kort.appendChild(seSpilKnap);
     });
 
+    spilListeElement.addEventListener("click", (event) => {
+        const seSpilKnap = event.target.closest(".kort__se-spil");
+
+        if (seSpilKnap) {
+            const kort = seSpilKnap.closest(".kort");
+            if (kort) visSpilDetaljer(kort);
+            return;
+        }
+
+        if (event.target.closest("a, button, input, select")) return;
+
+        const kort = event.target.closest(".kort");
+        if (kort) visSpilDetaljer(kort);
+    });
+
+    spilListeElement.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+
+        const kort = event.target.closest(".kort");
+        if (
+            !kort ||
+            event.target !== kort ||
+            event.target.closest("a, button, input, select")
+        ) {
+            return;
+        }
+
+        event.preventDefault();
+        visSpilDetaljer(kort);
+    });
+}
     spilListeElement.addEventListener("click", (event) => {
         if (event.target.closest("a, button, input, select")) return;
         const kort = event.target.closest(".kort");
@@ -317,4 +398,4 @@ if (spilListeElement) {
         event.preventDefault();
         visSpilDetaljer(kort);
     });
-}
+
