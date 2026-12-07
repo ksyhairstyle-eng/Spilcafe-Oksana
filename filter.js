@@ -40,8 +40,13 @@ const sogeord =document.getElementById("sog-felt").value.toLowerCase().trim();
         .map(checkboks => Number(checkboks.value));
 
     // Tomme felter giver NaN og begrænser ikke filtreringen.
-    const minSpillere = minSpillereFelt.valueAsNumber;
-    const maxSpillere = maxSpillereFelt.valueAsNumber;
+    const minSpillere = minSpillereFelt.value.trim() === ""
+    ? NaN
+    : Number(minSpillereFelt.value);
+
+const maxSpillere = maxSpillereFelt.value.trim() === ""
+    ? NaN
+    : Number(maxSpillereFelt.value);
 
     // Antal spillere skal være positive heltal eller tomme felter.
     const gyldigtMin =
@@ -142,8 +147,10 @@ tidCheckbokse.forEach(checkboks => {
 });
 
 // Opdater, når antal spillere ændres.
-minSpillereFelt.addEventListener("input", filtrerSpil);
-maxSpillereFelt.addEventListener("input", filtrerSpil);
+[minSpillereFelt, maxSpillereFelt].forEach((felt) => {
+    felt.addEventListener("input", filtrerSpil);
+    felt.addEventListener("change", filtrerSpil);
+});
 
 // Anvend også filtrene med knappen "Vis spil".
 visSpilKnap.addEventListener("click",()=>{

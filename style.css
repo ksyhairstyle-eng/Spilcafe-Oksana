@@ -694,3 +694,59 @@ header img{
     letter-spacing: 1px;
   }
 }
+.kort__metadata {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kort__metadata .tag {
+  margin: 0;
+}
+
+.kort__difficulty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.kort__difficulty-scale {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 25px;
+}
+
+.kort__difficulty-bar {
+  display: block;
+  width: 9px;
+  background: #fff;
+  border: 1.5px solid #222;
+  box-sizing: border-box;
+}
+
+.kort__difficulty-bar:nth-child(1) {
+  height: 9px;
+}
+
+.kort__difficulty-bar:nth-child(2) {
+  height: 16px;
+}
+
+.kort__difficulty-bar:nth-child(3) {
+  height: 23px;
+}
+
+/* Let:*/
+.kort__difficulty[data-level="Let"] .kort__difficulty-bar:nth-child(1),
+
+/* Mellem */
+.kort__difficulty[data-level="Mellem"] .kort__difficulty-bar:nth-child(-n+2),
+
+/* Svær */
+.kort__difficulty[data-level="Svær"] .kort__difficulty-bar {
+  background: #222;
+}
