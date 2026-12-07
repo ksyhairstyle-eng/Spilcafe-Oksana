@@ -353,7 +353,34 @@ if (spilListeElement) {
 
         kort.appendChild(seSpilKnap);
     });
+const kortObserver = new MutationObserver(() => {
+    spilListeElement.querySelectorAll(".kort").forEach((kort) => {
+    
+        if (kort.querySelector(".kort__se-spil")) return;
 
+        const titel = kort.querySelector("h3")?.textContent.trim();
+
+        kort.tabIndex = 0;
+        kort.setAttribute("role", "group");
+        kort.setAttribute("aria-label", titel ? `Spil: ${titel}` : "Spilkort");
+
+        const seSpilKnap = document.createElement("button");
+        seSpilKnap.type = "button";
+        seSpilKnap.className = "kort__se-spil";
+        seSpilKnap.textContent = "Se spil";
+        seSpilKnap.setAttribute(
+            "aria-label",
+            titel ? `Se regler for ${titel}` : "Se spillets regler"
+        );
+
+        kort.appendChild(seSpilKnap);
+    });
+});
+
+kortObserver.observe(spilListeElement, {
+    childList: true,
+    subtree: true
+});
     spilListeElement.addEventListener("click", (event) => {
         const seSpilKnap = event.target.closest(".kort__se-spil");
 
