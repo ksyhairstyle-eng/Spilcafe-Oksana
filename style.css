@@ -152,15 +152,20 @@ header img{
     border-radius:16px;
 }
 
-
-.filterMenu summary{
+/* 6.Større og centreret filterknap*/
+.filterMenu summary {
   display: inline-block;
-    padding: 10px 20px;
-    background-color: #fff6e9;
-    border: 1.5px solid #50b0bc;
-    border-radius:99px;
-    cursor:pointer;
-    font-weight:bold;
+  width: 200px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  background-color: #50b0bc;
+  border: 1.5px solid #50b0bc;
+  border-radius: 99px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 20px;
+  text-align: center;
 }
 
 .filterIndhold{
